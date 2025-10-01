@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lucky Spin Kasinogo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
+    #wheel {
+      margin: 40px auto;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 8px solid gold;
+      position: relative;
+      overflow: hidden;
+    }
+    #wheel div {
+      width: 50%;
+      height: 50%;
+      position: absolute;
+      transform-origin: 100% 100%;
+      background: crimson;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    #spin {
+      padding: 10px 20px;
+      font-size: 18px;
+      background: gold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #0f0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 Lucky Spin Kasinogo</h1>
+  <p>Daftar sekarang & coba putar roda untuk dapat hadiah!</p>
+
+  <div id="wheel">
+    <div style="transform: rotate(0deg) skewY(-60deg); background: #e74c3c;">Rp10.000</div>
+    <div style="transform: rotate(60deg) skewY(-60deg); background: #3498db;">Free Spin</div>
+    <div style="transform: rotate(120deg) skewY(-60deg); background: #2ecc71;">Rp50.000</div>
+    <div style="transform: rotate(180deg) skewY(-60deg); background: #f1c40f;">Cashback 20%</div>
+    <div style="transform: rotate(240deg) skewY(-60deg); background: #9b59b6;">Rp100.000</div>
+    <div style="transform: rotate(300deg) skewY(-60deg); background: #e67e22;">Tiket Turnamen</div>
+  </div>
+
+  <button id="spin">Putar Roda</button>
+  <div id="result"></div>
+
+  <script>
+    const prizes = ["Rp10.000", "Free Spin", "Rp50.000", "Cashback 20%", "Rp100.000", "Tiket Turnamen"];
+    document.getElementById("spin").addEventListener("click", function() {
+      let random = Math.floor(Math.random() * prizes.length);
+      document.getElementById("result").innerHTML = "Selamat! Anda mendapatkan: " + prizes[random];
+    });
+  </script>
+</body>
+</html>
